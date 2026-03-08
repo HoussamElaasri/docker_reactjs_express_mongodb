@@ -1,0 +1,27 @@
+version : "3.8"
+services :
+  microservicebackendexpress :
+    build : ./express
+    container_name : microservicebackendexpress
+    ports :
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - DB=mongodb://mongo:27017/students
+      - SALT=10
+      - KEY=1234567890qwertyuiopasdfghjklzxcvbnm
+    depends_on:
+      - mongo
+
+  microservicefrontreactjs:
+    build : ./frontend
+    container_name : microservicefrontreactjs
+    ports :
+      - "5173:5173"
+
+  mongo:
+    image: mongo:7
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+
